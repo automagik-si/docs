@@ -6,7 +6,7 @@
 //
 // Flags: --engine chromium|firefox|webkit (default chromium); --pet, --meta and --products add
 // those groups; --all runs every check group this script knows. The brand group always runs: on
-// /genie, /omni and /mikro at 1440x900 it checks the body surface, text color and font, the code
+// /genie and /omni at 1440x900 it checks the body surface, text color and font, the code
 // font, --primary, and that the header and footer logos carry no filter; it then runs every CSS
 // canary whose action is available. The pet group, on two pages per product, checks that
 // exactly one pet shows and stays through client navigation, that a click or Enter on it opens
@@ -33,7 +33,7 @@
 // carries a filter, the native "Select section" pill is hidden and one logo menu shows instead, listing
 // every product by its logo with the current one selected; once React has taken over the head,
 // the live document holds exactly one og:image and one twitter:image, on the product's logo;
-// Omni chosen by mouse and then mikro by keyboard navigate without a reload and swap
+// Genie chosen by mouse and then Omni by keyboard navigate without a reload and swap
 // data-product, the header logo and both share images; and on each product's deep page the
 // header logo's href is the product's folder URL and a click on it lands there, showing the
 // landing's own <h1>, once before hydration (every built script answered as an empty module)
@@ -66,7 +66,7 @@ const MOBILE = { width: 390, height: 844 }
 const NAV_TIMEOUT_MS = 60_000
 const QUIET_MS = 500 // Playwright's networkidle window
 const ENGINES = { chromium, firefox, webkit }
-const PET_PAGES = ['/genie', '/genie/quickstart', '/omni', '/omni/quickstart', '/mikro', '/mikro/quickstart']
+const PET_PAGES = ['/genie', '/genie/quickstart', '/omni', '/omni/quickstart']
 const PET_VISIBLE_MS = 8_000 // the hero hands the Genie over, or the pet shows after 6 s
 // The pet's sheet and the cells its timing file names: each clip's frames, the 16 look
 // directions and the neutral pose.
@@ -183,7 +183,6 @@ const CANARIES = [
   { id: 'logo', selector: '.slot-logo img', page: '/genie', action: 'none' },
   { id: 'logo-genie', selector: 'html[data-product="genie"] .slot-logo img', page: productPage('genie'), action: 'none' },
   { id: 'logo-omni', selector: 'html[data-product="omni"] .slot-logo img', page: productPage('omni'), action: 'none' },
-  { id: 'logo-mikro', selector: 'html[data-product="mikro"] .slot-logo img', page: productPage('mikro'), action: 'none' },
   { id: 'switcher-pill', selector: 'div:has(> select[data-genie-logos])', page: productPage('genie'), action: 'switcher' },
   { id: 'chat-drawer-panel', selector: '.holocron-chat-drawer-panel', page: '/genie', action: 'open-drawer' },
   { id: 'chat-inline-code', selector: '.slot-aside', page: '/genie', action: 'none' },

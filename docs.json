@@ -147,34 +147,6 @@
         ]
       },
       {
-        "product": "mikro",
-        "icon": "brain",
-        "description": "RLM algorithm CLI for coding agents",
-        "groups": [
-          {
-            "group": "Getting Started",
-            "pages": [
-              "mikro/index",
-              "mikro/quickstart"
-            ]
-          },
-          {
-            "group": "CLI Reference",
-            "pages": [
-              "mikro/cli/reference"
-            ]
-          },
-          {
-            "group": "Configuration",
-            "pages": [
-              "mikro/config",
-              "mikro/batch",
-              "mikro/cache"
-            ]
-          }
-        ]
-      },
-      {
         "product": "Arca",
         "icon": "/brand/arca-icon-small-ivory.svg",
         "description": "Be your own cloud. Infrastructure for AI agents.",
@@ -218,8 +190,7 @@
     "suggestions": [
       "How do I install Automagik?",
       "How do I install Genie?",
-      "How do I send a message with Omni?",
-      "What does mikro do?"
+      "How do I send a message with Omni?"
     ]
   },
   "poweredBy": {

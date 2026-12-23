@@ -192,27 +192,6 @@ EOF
 
 **When to use:** Any procedure you keep explaining: deploying to staging, running a specific test suite, regenerating API docs.
 
-### Teach a microagent the repository's own taste
-
-**ID:** `microagent-taste`
-**Category:** skills
-
-**Problem:** A general model keeps missing conventions everyone on the team knows, and you cannot tell whether a prompt change helped.
-
-**Solution:** `genie mikro` runs repository-local microagents: a prompt plus an answer schema, whose answer is validated JSON with every citation checked against the tree. Seed the default agents, build a fixture set from your own commits, score the agent mechanically, then run a coaching round that patches a copy of the prompt and benches it before and after. `genie mikro init` prints the prerequisites your host needs and the next steps.
-
-```bash
-genie mikro init
-genie mikro fixtures --from-commits <range> --agent wish-context
-genie mikro bench wish-context
-genie mikro coach wish-context --null-control   # the drift band; run it first
-genie mikro coach wish-context
-```
-
-**Benefit:** A prompt change gets a before and after score over fixtures drawn from your own history.
-
-**When to use:** Any narrow judgement that repeats, where the same conventions would otherwise be explained again in every prompt.
-
 ---
 
 ## Ops
@@ -385,7 +364,7 @@ The ID is lowercase kebab-case and must not collide with an existing ID on this 
 | Ops | `ops` | Doctor, budgets, install hygiene, release verification |
 | Providers | `providers` | Model selection per stage or per role |
 | Teams | `teams` | Coordinating several wishes |
-| Skills | `skills` | Custom skills, microagents, automation |
+| Skills | `skills` | Custom skills, automation |
 | Cost | `cost` | Token use, model routing, budget control |
 | Integration | `integration` | External tools, APIs, CI/CD, chat notifications |
 | Debugging | `debugging` | Stuck runs, wrong output, post-mortems |
