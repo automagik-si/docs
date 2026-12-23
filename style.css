@@ -394,8 +394,6 @@ img[src$="/brand/genie-logo.png"] {
 html[data-product="genie"] .slot-logo img { content: url(/brand/genie-lockup-three-colours-cream-header.svg); }
 /* holocron-internal: logo-omni */
 html[data-product="omni"] .slot-logo img { content: url(/brand/omni-lockup-three-colours-cream-header.svg); }
-/* holocron-internal: logo-mikro */
-html[data-product="mikro"] .slot-logo img { content: url(/brand/mikro-logo.png); }
 html[data-product="automagik"] .slot-logo img { content: url(/brand/automagik-lockup-three-colours-cream-header.svg); }
 html[data-product="arca"] .slot-logo img {
   content: url(/brand/arca-icon-ivory.svg); width: 32px; height: 32px;
